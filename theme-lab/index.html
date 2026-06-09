@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tetris Theme Lab</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="lab-shell">
+      <section class="preview-pane" aria-labelledby="theme-title">
+        <header class="topbar">
+          <div>
+            <p class="kicker">Tetris</p>
+            <h1 id="theme-title">Theme Lab</h1>
+          </div>
+          <div class="topbar-actions" aria-label="Theme actions">
+            <button class="icon-button" id="randomizeTheme" type="button" title="Randomize theme" aria-label="Randomize theme">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5"></path><path d="M4 20l7.5-7.5"></path><path d="M15 4l6 6"></path><path d="M4 4l16 16"></path><path d="M16 21h5v-5"></path></svg>
+            </button>
+            <button class="icon-button" id="resetTheme" type="button" title="Reset current preset" aria-label="Reset current preset">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v6h6"></path></svg>
+            </button>
+            <button class="text-button" id="downloadJson" type="button">Export JSON</button>
+            <button class="text-button" id="uploadJson" type="button">Import JSON</button>
+            <input id="importFile" type="file" accept="application/json,.json" hidden>
+          </div>
+        </header>
+
+        <div class="preview-grid">
+          <article class="game-preview" id="gamePreview" aria-label="Theme preview">
+            <header class="game-hud">
+              <div>
+                <span class="hud-label">Score</span>
+                <strong>128,640</strong>
+              </div>
+              <div>
+                <span class="hud-label">Lines</span>
+                <strong>42</strong>
+              </div>
+              <div>
+                <span class="hud-label">Level</span>
+                <strong>09</strong>
+              </div>
+            </header>
+
+            <div class="playfield-row">
+              <div class="board-shell">
+                <div class="board-preview" id="previewBoard" role="img" aria-label="Tetris board preview"></div>
+              </div>
+
+              <aside class="side-stack" aria-label="Queue preview">
+                <div class="mini-panel">
+                  <h2>Hold</h2>
+                  <div class="mini-piece" data-mini-piece="T"></div>
+                </div>
+                <div class="mini-panel">
+                  <h2>Next</h2>
+                  <div class="queue" id="nextQueue"></div>
+                </div>
+              </aside>
+            </div>
+
+            <footer class="preview-status">
+              <span id="themeNameBadge">Neon Arcade</span>
+              <span id="skinNameBadge">Glass Grid</span>
+              <span id="contrastBadge">Contrast ready</span>
+            </footer>
+          </article>
+
+          <aside class="output-panel" aria-labelledby="output-title">
+            <div class="panel-heading">
+              <div>
+                <p class="kicker">Audit</p>
+                <h2 id="output-title">Accessibility</h2>
+              </div>
+              <span class="score-pill" id="accessibilityScore">0/0</span>
+            </div>
+            <div class="contrast-list" id="contrastReport"></div>
+
+            <div class="panel-heading compact-heading">
+              <div>
+                <p class="kicker">Export</p>
+                <h2>CSS Variables</h2>
+              </div>
+              <button class="icon-button" id="copyCss" type="button" title="Copy CSS variables" aria-label="Copy CSS variables">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"></rect><path d="M5 16H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              </button>
+            </div>
+            <textarea id="cssOutput" class="code-output" spellcheck="false" aria-label="Generated CSS variables"></textarea>
+            <div class="split-actions">
+              <button class="text-button" id="downloadCss" type="button">Download CSS</button>
+              <button class="text-button secondary" id="copySummary" type="button">Copy Summary</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="editor-pane" aria-label="Theme editor">
+        <nav class="tab-bar" aria-label="Theme editor sections">
+          <button class="tab-button active" type="button" data-tab="presets">Presets</button>
+          <button class="tab-button" type="button" data-tab="tokens">Tokens</button>
+          <button class="tab-button" type="button" data-tab="pieces">Pieces</button>
+          <button class="tab-button" type="button" data-tab="board">Board</button>
+          <button class="tab-button" type="button" data-tab="share">Share</button>
+        </nav>
+
+        <div class="tab-panel active" id="tab-presets">
+          <div class="panel-heading">
+            <div>
+              <p class="kicker">Preset Themes</p>
+              <h2>Starting Points</h2>
+            </div>
+          </div>
+          <div class="preset-grid" id="presetGrid"></div>
+        </div>
+
+        <div class="tab-panel" id="tab-tokens">
+          <div class="panel-heading">
+            <div>
+              <p class="kicker">Theme Editor</p>
+              <h2>Interface Tokens</h2>
+            </div>
+          </div>
+          <div class="control-grid" id="tokenControls"></div>
+        </div>
+
+        <div class="tab-panel" id="tab-pieces">
+          <div class="panel-heading">
+            <div>
+              <p class="kicker">Piece Palettes</p>
+              <h2>Tetromino Colors</h2>
+            </div>
+          </div>
+          <div class="palette-strip" id="piecePaletteButtons"></div>
+          <div class="piece-editor" id="pieceControls"></div>
+        </div>
+
+        <div class="tab-panel" id="tab-board">
+          <div class="panel-heading">
+            <div>
+              <p class="kicker">Board Skins</p>
+              <h2>Playfield Finish</h2>
+            </div>
+          </div>
+          <div class="skin-grid" id="skinGrid"></div>
+          <div class="slider-grid" id="skinControls"></div>
+        </div>
+
+        <div class="tab-panel" id="tab-share">
+          <div class="panel-heading">
+            <div>
+              <p class="kicker">Import / Export</p>
+              <h2>Theme JSON</h2>
+            </div>
+            <button class="icon-button" id="copyJson" type="button" title="Copy theme JSON" aria-label="Copy theme JSON">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"></rect><path d="M5 16H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            </button>
+          </div>
+          <textarea id="jsonOutput" class="json-output" spellcheck="false" aria-label="Theme JSON"></textarea>
+          <div class="split-actions">
+            <button class="text-button" id="applyJson" type="button">Apply JSON</button>
+            <button class="text-button secondary" id="reformatJson" type="button">Format JSON</button>
+          </div>
+          <p class="form-message" id="jsonMessage" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>

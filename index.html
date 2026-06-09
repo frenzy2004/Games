@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tetris</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="game-shell" aria-label="Tetris game">
+      <section class="play-area">
+        <header class="game-header">
+          <h1>Tetris</h1>
+          <div class="header-actions">
+            <a href="editor/">Editor</a>
+            <a href="ui-shell-proposal/app-shell.html">Shell</a>
+            <p id="status" class="status">Ready</p>
+          </div>
+        </header>
+
+        <canvas id="board" width="320" height="640" tabindex="0" aria-label="Tetris board"></canvas>
+
+        <div class="touch-controls" aria-label="Game controls">
+          <button type="button" data-action="left" aria-label="Move left">&lt;</button>
+          <button type="button" data-action="rotate" aria-label="Rotate">R</button>
+          <button type="button" data-action="right" aria-label="Move right">&gt;</button>
+          <button type="button" data-action="down" aria-label="Soft drop">D</button>
+          <button type="button" data-action="drop" aria-label="Hard drop">Drop</button>
+          <button type="button" data-action="hold" aria-label="Hold piece">Hold</button>
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <div class="stats">
+          <div>
+            <span>Score</span>
+            <strong id="score">0</strong>
+          </div>
+          <div>
+            <span>Lines</span>
+            <strong id="lines">0</strong>
+          </div>
+          <div>
+            <span>Level</span>
+            <strong id="level">1</strong>
+          </div>
+        </div>
+
+        <section class="preview-panel" aria-labelledby="next-label">
+          <h2 id="next-label">Next</h2>
+          <canvas id="next" width="144" height="144" aria-label="Next piece"></canvas>
+        </section>
+
+        <section class="preview-panel" aria-labelledby="hold-label">
+          <h2 id="hold-label">Hold</h2>
+          <canvas id="hold" width="144" height="144" aria-label="Held piece"></canvas>
+        </section>
+
+        <div class="action-bar">
+          <button id="start" type="button">Start</button>
+          <button id="pause" type="button">Pause</button>
+          <button id="restart" type="button">Restart</button>
+          <button id="sound" type="button" aria-pressed="true">Sound</button>
+        </div>
+
+        <nav class="module-links" aria-label="Tetris platform modules">
+          <a href="academy/">Academy</a>
+          <a href="analytics/">Analytics</a>
+          <a href="replay-viewer/">Replays</a>
+          <a href="challenge-library/">Challenges</a>
+          <a href="tournament/">Tournament</a>
+          <a href="theme-lab/">Theme Lab</a>
+        </nav>
+      </aside>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

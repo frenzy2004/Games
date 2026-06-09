@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tetris Tournament Center</title>
+    <link rel="stylesheet" href="tournament.css">
+  </head>
+  <body>
+    <main class="tournament-shell" aria-label="Tetris tournament center">
+      <header class="topbar">
+        <div class="title-block">
+          <p class="eyebrow">League operations</p>
+          <h1>Tournament Center</h1>
+          <p id="eventSubtitle" class="event-subtitle">Friday Night Tetris League</p>
+        </div>
+        <div class="top-actions">
+          <a href="../index.html">Game</a>
+          <button id="saveNow" type="button">Save</button>
+          <button id="exportState" type="button">Export</button>
+        </div>
+      </header>
+
+      <section id="summaryStrip" class="summary-strip" aria-label="Tournament summary"></section>
+
+      <div class="workspace">
+        <aside class="control-panel" aria-label="Tournament controls">
+          <section class="panel" aria-labelledby="eventSettingsLabel">
+            <div class="panel-heading">
+              <h2 id="eventSettingsLabel">Event</h2>
+            </div>
+            <div class="field-stack">
+              <label>
+                <span>Name</span>
+                <input id="eventName" type="text" autocomplete="off">
+              </label>
+              <label>
+                <span>Default View</span>
+                <select id="defaultView">
+                  <option value="bracket">Bracket</option>
+                  <option value="league">League</option>
+                  <option value="players">Players</option>
+                </select>
+              </label>
+              <label>
+                <span>Best Of</span>
+                <input id="bestOf" type="number" min="1" max="9" step="2">
+              </label>
+            </div>
+            <div class="button-grid two">
+              <button id="seedByRating" type="button">Seed by Rating</button>
+              <button id="shuffleSeeds" type="button">Shuffle Seeds</button>
+              <button id="generateBracket" type="button">Build Bracket</button>
+              <button id="generateLeague" type="button">Build League</button>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="addPlayerLabel">
+            <div class="panel-heading">
+              <h2 id="addPlayerLabel">Add Player</h2>
+            </div>
+            <form id="playerForm" class="field-stack">
+              <label>
+                <span>Name</span>
+                <input id="playerName" type="text" autocomplete="off" required>
+              </label>
+              <div class="field-pair">
+                <label>
+                  <span>Rating</span>
+                  <input id="playerRating" type="number" min="0" step="1" value="1500">
+                </label>
+                <label>
+                  <span>Region</span>
+                  <input id="playerRegion" type="text" autocomplete="off" placeholder="Local">
+                </label>
+              </div>
+              <label>
+                <span>Main Plan</span>
+                <input id="playerMain" type="text" autocomplete="off" placeholder="Sprint, downstack, opener">
+              </label>
+              <button type="submit">Add Player</button>
+            </form>
+          </section>
+
+          <section class="panel" aria-labelledby="dataLabel">
+            <div class="panel-heading">
+              <h2 id="dataLabel">Data</h2>
+            </div>
+            <div class="button-grid two">
+              <button id="refreshExport" type="button">Refresh JSON</button>
+              <button id="copyJson" type="button">Copy JSON</button>
+              <button id="downloadJson" type="button">Download</button>
+              <button id="importJson" type="button">Import</button>
+              <button id="loadSample" type="button">Load Sample</button>
+              <button id="clearStorage" type="button">Clear Saved</button>
+            </div>
+            <textarea id="jsonBuffer" spellcheck="false" aria-label="Tournament JSON"></textarea>
+          </section>
+        </aside>
+
+        <section class="content-panel" aria-label="Tournament workspace">
+          <nav class="view-tabs" aria-label="Tournament views">
+            <button type="button" class="is-active" data-view="bracket">Bracket</button>
+            <button type="button" data-view="league">League</button>
+            <button type="button" data-view="players">Players</button>
+          </nav>
+
+          <section id="bracketView" class="view is-active" aria-labelledby="bracketTitle">
+            <div class="section-heading">
+              <div>
+                <h2 id="bracketTitle">Single Elimination</h2>
+                <p id="bracketMeta">Generate a bracket to begin.</p>
+              </div>
+              <span id="bracketStatus" class="status-pill">Idle</span>
+            </div>
+            <div id="bracketBoard" class="bracket-board" aria-label="Bracket rounds"></div>
+          </section>
+
+          <section id="leagueView" class="view" aria-labelledby="leagueTitle">
+            <div class="section-heading">
+              <div>
+                <h2 id="leagueTitle">Round Robin</h2>
+                <p id="leagueMeta">Generate a league schedule to begin.</p>
+              </div>
+              <span id="leagueStatus" class="status-pill">Idle</span>
+            </div>
+            <div id="standingsTable" class="standings-table" aria-label="League standings"></div>
+            <div id="leagueSchedule" class="round-list" aria-label="Round robin schedule"></div>
+          </section>
+
+          <section id="playersView" class="view" aria-labelledby="playersTitle">
+            <div class="section-heading">
+              <div>
+                <h2 id="playersTitle">Player Profiles</h2>
+                <p id="playersMeta">Edit seeds, ratings, plans, and scouting notes.</p>
+              </div>
+              <span id="playersStatus" class="status-pill">Ready</span>
+            </div>
+            <div id="playerProfiles" class="profile-grid" aria-label="Player profiles"></div>
+          </section>
+        </section>
+      </div>
+    </main>
+
+    <p id="toast" class="toast" role="status" aria-live="polite"></p>
+    <script src="tournament.js"></script>
+  </body>
+</html>

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tetris Training Academy</title>
+    <link rel="stylesheet" href="academy.css">
+  </head>
+  <body>
+    <div class="academy-shell">
+      <header class="topbar">
+        <div class="brand-block">
+          <p class="eyebrow">Tetris</p>
+          <h1>Training Academy</h1>
+        </div>
+        <div class="top-actions" aria-label="Academy actions">
+          <a href="../index.html">Game</a>
+          <button id="export-json" type="button">Export JSON</button>
+          <button id="export-csv" type="button">Export CSV</button>
+          <button id="reset-progress" class="danger" type="button">Reset</button>
+        </div>
+      </header>
+
+      <section class="progress-strip" aria-label="Academy progress">
+        <div class="progress-main">
+          <div>
+            <span>Academy Level</span>
+            <strong id="academy-level">1</strong>
+          </div>
+          <div class="xp-track" aria-label="XP toward next level">
+            <span id="xp-label">0 / 500 XP</span>
+            <div class="xp-bar"><i id="xp-fill"></i></div>
+          </div>
+        </div>
+        <div class="metric">
+          <span>Lessons</span>
+          <strong id="lesson-count">0 / 0</strong>
+        </div>
+        <div class="metric">
+          <span>Drills</span>
+          <strong id="drill-count">0</strong>
+        </div>
+        <div class="metric">
+          <span>Accuracy</span>
+          <strong id="accuracy-rate">--</strong>
+        </div>
+      </section>
+
+      <nav class="tabbar" aria-label="Training sections">
+        <button type="button" data-tab="lessons" aria-selected="true">Lessons</button>
+        <button type="button" data-tab="drills" aria-selected="false">Drills</button>
+        <button type="button" data-tab="finesse" aria-selected="false">Finesse</button>
+        <button type="button" data-tab="keyboard" aria-selected="false">Keyboard</button>
+        <button type="button" data-tab="results" aria-selected="false">Results</button>
+      </nav>
+
+      <main>
+        <section id="panel-lessons" class="tab-panel" data-panel="lessons">
+          <div class="section-head">
+            <h2>Lessons</h2>
+            <p>Stacking, survival, speed, and pressure fundamentals.</p>
+          </div>
+          <div class="lesson-layout">
+            <aside id="lesson-list" class="card-list" aria-label="Lesson list"></aside>
+            <article id="lesson-detail" class="detail-panel" aria-live="polite"></article>
+          </div>
+        </section>
+
+        <section id="panel-drills" class="tab-panel" data-panel="drills" hidden>
+          <div class="section-head">
+            <h2>Drills</h2>
+            <p>Timed routines with saved results and exportable metrics.</p>
+          </div>
+          <div class="drill-layout">
+            <aside id="drill-list" class="card-list" aria-label="Drill list"></aside>
+            <article id="drill-workspace" class="detail-panel" aria-live="polite"></article>
+          </div>
+        </section>
+
+        <section id="panel-finesse" class="tab-panel" data-panel="finesse" hidden>
+          <div class="section-head">
+            <h2>Finesse Trainer</h2>
+            <p>Target placements, minimal movement sequences, and wasted-input scoring.</p>
+          </div>
+          <div class="trainer-grid">
+            <article class="detail-panel">
+              <div class="trainer-header">
+                <div>
+                  <span class="panel-label">Current Target</span>
+                  <h3 id="finesse-title">Target</h3>
+                </div>
+                <div class="button-row">
+                  <button type="button" data-finesse-action="new">New Target</button>
+                  <button type="button" data-finesse-action="clear">Clear</button>
+                  <button type="button" data-finesse-action="reveal">Reveal</button>
+                </div>
+              </div>
+              <div class="target-grid">
+                <div>
+                  <span class="panel-label">Spawn Piece</span>
+                  <div id="finesse-piece" class="piece-preview" aria-label="Finesse piece preview"></div>
+                </div>
+                <div>
+                  <span class="panel-label">Board Target</span>
+                  <div id="finesse-board" class="training-board compact-board" aria-label="Finesse board target"></div>
+                </div>
+              </div>
+              <div id="finesse-prompt" class="prompt-line"></div>
+              <div>
+                <span class="panel-label">Input Trail</span>
+                <div id="finesse-input" class="chip-row"></div>
+              </div>
+              <div id="finesse-result" class="result-callout" hidden></div>
+            </article>
+
+            <aside class="side-stack">
+              <section class="stat-panel">
+                <h3>Finesse Score</h3>
+                <dl class="stat-list">
+                  <div><dt>Attempts</dt><dd id="finesse-attempts">0</dd></div>
+                  <div><dt>Perfect</dt><dd id="finesse-perfect">0</dd></div>
+                  <div><dt>Best</dt><dd id="finesse-best">--</dd></div>
+                  <div><dt>Streak</dt><dd id="finesse-streak">0</dd></div>
+                </dl>
+              </section>
+              <section class="stat-panel">
+                <h3>Sequence Model</h3>
+                <p id="finesse-model">Spawn column 4, rotate first, travel second, hard drop last.</p>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <section id="panel-keyboard" class="tab-panel" data-panel="keyboard" hidden>
+          <div class="section-head">
+            <h2>Keyboard Practice</h2>
+            <p>Action prompts, response timing, streaks, and per-action accuracy.</p>
+          </div>
+          <div class="trainer-grid">
+            <article class="detail-panel">
+              <div class="trainer-header">
+                <div>
+                  <span class="panel-label">Target Action</span>
+                  <h3 id="keyboard-target">Idle</h3>
+                </div>
+                <div class="button-row">
+                  <button id="keyboard-start" type="button">Start</button>
+                  <button id="keyboard-stop" type="button">Stop &amp; Save</button>
+                </div>
+              </div>
+              <div id="keyboard-keys" class="key-row" aria-label="Accepted keys"></div>
+              <div id="keyboard-feedback" class="result-callout muted-callout">No active keyboard set.</div>
+              <div>
+                <span class="panel-label">Recent Inputs</span>
+                <ol id="keyboard-log" class="event-log"></ol>
+              </div>
+            </article>
+
+            <aside class="side-stack">
+              <section class="stat-panel">
+                <h3>Keyboard Score</h3>
+                <dl class="stat-list">
+                  <div><dt>Hits</dt><dd id="keyboard-hits">0</dd></div>
+                  <div><dt>Misses</dt><dd id="keyboard-misses">0</dd></div>
+                  <div><dt>Average</dt><dd id="keyboard-average">--</dd></div>
+                  <div><dt>Streak</dt><dd id="keyboard-streak">0</dd></div>
+                </dl>
+              </section>
+              <section class="stat-panel">
+                <h3>Action Map</h3>
+                <div id="action-map" class="action-map"></div>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <section id="panel-results" class="tab-panel" data-panel="results" hidden>
+          <div class="section-head">
+            <h2>Results</h2>
+            <p>Saved lesson completions, drills, finesse attempts, and keyboard sets.</p>
+          </div>
+          <div class="results-layout">
+            <article class="detail-panel">
+              <div class="trainer-header">
+                <div>
+                  <span class="panel-label">Result Ledger</span>
+                  <h3 id="result-total">0 saved results</h3>
+                </div>
+                <div class="button-row">
+                  <button id="copy-summary" type="button">Copy Summary</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>When</th>
+                      <th>Type</th>
+                      <th>Score</th>
+                      <th>Accuracy</th>
+                      <th>XP</th>
+                    </tr>
+                  </thead>
+                  <tbody id="results-table"></tbody>
+                </table>
+              </div>
+            </article>
+            <aside class="side-stack">
+              <section class="stat-panel">
+                <h3>Badges</h3>
+                <div id="badge-list" class="badge-list"></div>
+              </section>
+              <section class="stat-panel">
+                <h3>Recent Session</h3>
+                <ol id="recent-results" class="event-log"></ol>
+              </section>
+            </aside>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="academy.js"></script>
+  </body>
+</html>

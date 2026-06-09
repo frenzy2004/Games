@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tetris Puzzle Editor</title>
+    <link rel="stylesheet" href="editor.css">
+  </head>
+  <body>
+    <main class="editor-shell" aria-label="Tetris puzzle editor">
+      <header class="editor-header">
+        <div>
+          <h1>Puzzle Board Editor</h1>
+          <p id="boardMetrics" class="metrics">0 blocks</p>
+        </div>
+        <div class="header-actions">
+          <a href="../index.html">Game</a>
+          <span id="validationBadge" class="validation-badge" role="status">Ready</span>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <section class="board-panel" aria-labelledby="boardLabel">
+          <div class="panel-heading">
+            <h2 id="boardLabel">Board</h2>
+            <div class="tool-row" role="toolbar" aria-label="Paint tools">
+              <button type="button" class="paint-tool is-active" data-paint="I">I</button>
+              <button type="button" class="paint-tool" data-paint="J">J</button>
+              <button type="button" class="paint-tool" data-paint="L">L</button>
+              <button type="button" class="paint-tool" data-paint="O">O</button>
+              <button type="button" class="paint-tool" data-paint="S">S</button>
+              <button type="button" class="paint-tool" data-paint="T">T</button>
+              <button type="button" class="paint-tool" data-paint="Z">Z</button>
+              <button type="button" class="paint-tool erase-tool" data-paint="">Erase</button>
+            </div>
+          </div>
+
+          <div id="boardGrid" class="board-grid" role="grid" aria-label="Initial board"></div>
+
+          <div class="board-actions">
+            <button type="button" id="clearBoard">Clear</button>
+            <button type="button" id="fillBottom">Fill Bottom</button>
+            <button type="button" id="mirrorBoard">Mirror</button>
+            <button type="button" id="trimFloating">Trim Floating</button>
+          </div>
+        </section>
+
+        <form id="editorForm" class="config-panel">
+          <section class="panel" aria-labelledby="detailsLabel">
+            <div class="panel-heading">
+              <h2 id="detailsLabel">Details</h2>
+            </div>
+            <div class="field-grid">
+              <label>
+                <span>ID</span>
+                <input id="challengeId" name="challengeId" type="text" autocomplete="off" required>
+              </label>
+              <label>
+                <span>Title</span>
+                <input id="challengeTitle" name="challengeTitle" type="text" autocomplete="off" required>
+              </label>
+              <label>
+                <span>Author</span>
+                <input id="challengeAuthor" name="challengeAuthor" type="text" autocomplete="off">
+              </label>
+              <label>
+                <span>Difficulty</span>
+                <select id="difficulty" name="difficulty">
+                  <option value="intro">Intro</option>
+                  <option value="easy">Easy</option>
+                  <option value="medium">Medium</option>
+                  <option value="hard">Hard</option>
+                  <option value="expert">Expert</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="piecesLabel">
+            <div class="panel-heading">
+              <h2 id="piecesLabel">Pieces</h2>
+              <label class="check-row">
+                <input id="holdAllowed" name="holdAllowed" type="checkbox">
+                <span>Hold</span>
+              </label>
+            </div>
+
+            <div class="field-grid">
+              <label>
+                <span>Initial Hold</span>
+                <select id="initialHold" name="initialHold">
+                  <option value="">None</option>
+                  <option value="I">I</option>
+                  <option value="J">J</option>
+                  <option value="L">L</option>
+                  <option value="O">O</option>
+                  <option value="S">S</option>
+                  <option value="T">T</option>
+                  <option value="Z">Z</option>
+                </select>
+              </label>
+              <label>
+                <span>Piece Limit</span>
+                <input id="pieceLimit" name="pieceLimit" type="number" min="1" step="1">
+              </label>
+              <label>
+                <span>Move Limit</span>
+                <input id="moveLimit" name="moveLimit" type="number" min="1" step="1">
+              </label>
+              <label>
+                <span>Gravity MS</span>
+                <input id="gravityMs" name="gravityMs" type="number" min="0" step="10">
+              </label>
+              <label>
+                <span>Time Limit Sec</span>
+                <input id="timeLimitSec" name="timeLimitSec" type="number" min="1" step="1">
+              </label>
+            </div>
+
+            <div class="queue-builder">
+              <div class="piece-buttons" role="toolbar" aria-label="Add pieces">
+                <button type="button" data-add-piece="I">I</button>
+                <button type="button" data-add-piece="J">J</button>
+                <button type="button" data-add-piece="L">L</button>
+                <button type="button" data-add-piece="O">O</button>
+                <button type="button" data-add-piece="S">S</button>
+                <button type="button" data-add-piece="T">T</button>
+                <button type="button" data-add-piece="Z">Z</button>
+              </div>
+              <ol id="queueList" class="queue-list" aria-label="Piece queue"></ol>
+              <button type="button" id="clearQueue">Clear Queue</button>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="goalsLabel">
+            <div class="panel-heading">
+              <h2 id="goalsLabel">Goals</h2>
+            </div>
+            <div class="goal-list">
+              <label class="goal-row">
+                <input id="goalClearAll" name="goalClearAll" type="checkbox">
+                <span>Clear all blocks</span>
+              </label>
+              <label class="goal-row split">
+                <span><input id="goalLines" name="goalLines" type="checkbox"> Clear lines</span>
+                <input id="goalLinesCount" name="goalLinesCount" type="number" min="1" step="1">
+              </label>
+              <label class="goal-row split">
+                <span><input id="goalBlocks" name="goalBlocks" type="checkbox"> Blocks left max</span>
+                <input id="goalBlocksCount" name="goalBlocksCount" type="number" min="0" step="1">
+              </label>
+              <label class="goal-row split">
+                <span><input id="goalPieces" name="goalPieces" type="checkbox"> Pieces used max</span>
+                <input id="goalPiecesCount" name="goalPiecesCount" type="number" min="1" step="1">
+              </label>
+              <label class="goal-row">
+                <input id="goalNoHoles" name="goalNoHoles" type="checkbox">
+                <span>End with no holes</span>
+              </label>
+            </div>
+          </section>
+        </form>
+      </section>
+
+      <section class="output-panel" aria-labelledby="outputLabel">
+        <div class="panel-heading">
+          <h2 id="outputLabel">Definition</h2>
+          <div class="output-actions">
+            <button type="button" id="validateNow">Validate</button>
+            <button type="button" id="saveLevel">Save</button>
+            <button type="button" id="copyJson">Copy JSON</button>
+            <button type="button" id="shareLevel">Share Link</button>
+            <button type="button" id="downloadJson">Download</button>
+          </div>
+        </div>
+
+        <div class="output-grid">
+          <textarea id="definitionJson" spellcheck="false" aria-label="Challenge JSON"></textarea>
+          <div class="side-output">
+            <section aria-labelledby="validationLabel">
+              <h3 id="validationLabel">Validation</h3>
+              <ul id="validationList" class="validation-list"></ul>
+            </section>
+            <section aria-labelledby="savedLabel">
+              <div class="saved-heading">
+                <h3 id="savedLabel">Saved</h3>
+                <button type="button" id="deleteSaved">Delete</button>
+              </div>
+              <select id="savedLevels" size="5" aria-label="Saved levels"></select>
+              <div class="saved-actions">
+                <button type="button" id="loadSaved">Load</button>
+                <button type="button" id="importJson">Import JSON</button>
+                <button type="button" id="loadSample">Sample</button>
+              </div>
+            </section>
+            <label>
+              <span>Share URL</span>
+              <input id="shareUrl" type="text" readonly>
+            </label>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="editor.js"></script>
+  </body>
+</html>

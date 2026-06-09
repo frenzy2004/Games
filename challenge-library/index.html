@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tetris Challenge Library</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="library-shell" aria-label="Tetris challenge library">
+      <header class="library-header">
+        <div>
+          <h1>Challenge Library</h1>
+          <p id="libraryStats" class="header-meta">Loading packs</p>
+        </div>
+        <nav class="header-actions" aria-label="Project links">
+          <a href="../index.html">Game</a>
+          <a href="../editor/index.html">Editor</a>
+          <a href="../docs/challenge-library.md">Docs</a>
+        </nav>
+      </header>
+
+      <section class="library-layout">
+        <aside class="filter-panel" aria-labelledby="filterTitle">
+          <div class="panel-heading">
+            <h2 id="filterTitle">Filters</h2>
+            <button id="resetFilters" type="button">Reset</button>
+          </div>
+
+          <label class="field">
+            <span>Search</span>
+            <input id="searchInput" type="search" autocomplete="off" placeholder="Title, tag, goal">
+          </label>
+
+          <label class="field">
+            <span>Pack</span>
+            <select id="packFilter"></select>
+          </label>
+
+          <label class="field">
+            <span>Sort</span>
+            <select id="sortSelect">
+              <option value="recommended">Recommended</option>
+              <option value="difficulty">Difficulty</option>
+              <option value="title">Title</option>
+              <option value="blocks">Starting Blocks</option>
+              <option value="queue">Queue Length</option>
+            </select>
+          </label>
+
+          <section class="filter-group" aria-labelledby="difficultyTitle">
+            <h3 id="difficultyTitle">Difficulty</h3>
+            <div id="difficultyFilters" class="check-list"></div>
+          </section>
+
+          <section class="filter-group" aria-labelledby="categoryTitle">
+            <h3 id="categoryTitle">Category</h3>
+            <div id="categoryFilters" class="pill-list"></div>
+          </section>
+
+          <section class="filter-group" aria-labelledby="tagTitle">
+            <h3 id="tagTitle">Tags</h3>
+            <div id="tagFilters" class="pill-list compact"></div>
+          </section>
+
+          <section class="filter-group" aria-labelledby="traitsTitle">
+            <h3 id="traitsTitle">Traits</h3>
+            <label class="check-row">
+              <input id="onlyValid" type="checkbox">
+              <span>Valid definitions</span>
+            </label>
+            <label class="check-row">
+              <input id="needsHold" type="checkbox">
+              <span>Hold enabled</span>
+            </label>
+            <label class="check-row">
+              <input id="timedOnly" type="checkbox">
+              <span>Timed</span>
+            </label>
+            <label class="check-row">
+              <input id="gravityOnly" type="checkbox">
+              <span>Gravity</span>
+            </label>
+          </section>
+
+          <section class="import-box" aria-labelledby="importTitle">
+            <div class="panel-heading">
+              <h3 id="importTitle">Import</h3>
+              <button id="clearImports" type="button">Clear</button>
+            </div>
+            <textarea id="importJson" spellcheck="false" placeholder="{&quot;kind&quot;:&quot;tetris.puzzle.challenge&quot;}"></textarea>
+            <div class="button-row">
+              <button id="importButton" type="button">Import JSON</button>
+              <button id="exportAll" type="button">Export All</button>
+            </div>
+            <p id="importStatus" class="status-line" role="status">No imported challenges</p>
+          </section>
+        </aside>
+
+        <section class="results-panel" aria-labelledby="resultsTitle">
+          <div class="results-heading">
+            <div>
+              <h2 id="resultsTitle">Packs</h2>
+              <p id="collectionSummary" class="panel-meta">0 challenges</p>
+            </div>
+            <div class="button-row">
+              <button id="exportFiltered" type="button">Export Results</button>
+              <button id="copyCurrentShare" type="button">Copy Share</button>
+            </div>
+          </div>
+          <div id="challengeList" class="challenge-list" aria-live="polite"></div>
+        </section>
+
+        <aside class="detail-panel" aria-labelledby="detailTitle">
+          <div class="detail-top">
+            <div>
+              <h2 id="detailTitle">Select a challenge</h2>
+              <p id="detailMeta" class="panel-meta">No challenge selected</p>
+            </div>
+            <span id="detailBadge" class="status-badge">Ready</span>
+          </div>
+
+          <div id="selectedBoard" class="board-preview large" role="img" aria-label="Selected challenge board"></div>
+
+          <p id="detailDescription" class="detail-description"></p>
+
+          <section class="detail-section" aria-labelledby="queueTitle">
+            <h3 id="queueTitle">Queue</h3>
+            <div id="queuePreview" class="piece-list"></div>
+          </section>
+
+          <section class="detail-section" aria-labelledby="goalsTitle">
+            <h3 id="goalsTitle">Goals</h3>
+            <ul id="objectiveList" class="fact-list"></ul>
+          </section>
+
+          <section class="detail-section" aria-labelledby="constraintsTitle">
+            <h3 id="constraintsTitle">Constraints</h3>
+            <ul id="constraintList" class="fact-list"></ul>
+          </section>
+
+          <section class="detail-section" aria-labelledby="tagsTitle">
+            <h3 id="tagsTitle">Tags</h3>
+            <div id="challengeTags" class="tag-row"></div>
+          </section>
+
+          <section class="detail-section" aria-labelledby="hintTitle">
+            <h3 id="hintTitle">Hint</h3>
+            <p id="challengeHint" class="hint-text"></p>
+          </section>
+
+          <section class="detail-section" aria-labelledby="validationTitle">
+            <h3 id="validationTitle">Validation</h3>
+            <ul id="validationList" class="validation-list"></ul>
+          </section>
+
+          <section class="detail-section" aria-labelledby="jsonTitle">
+            <div class="panel-heading">
+              <h3 id="jsonTitle">Definition</h3>
+              <button id="copyJson" type="button">Copy JSON</button>
+            </div>
+            <textarea id="selectedJson" spellcheck="false" readonly></textarea>
+          </section>
+
+          <label class="field">
+            <span>Share URL</span>
+            <input id="shareUrl" type="text" readonly>
+          </label>
+
+          <div class="button-row detail-actions">
+            <button id="shareChallenge" type="button">Share</button>
+            <button id="downloadChallenge" type="button">Download</button>
+            <a id="openEditor" href="../editor/index.html">Open Editor</a>
+          </div>
+
+          <details class="schema-panel">
+            <summary>Schema</summary>
+            <pre id="schemaJson"></pre>
+            <ul id="libraryReport" class="validation-list"></ul>
+          </details>
+        </aside>
+      </section>
+    </main>
+
+    <script src="library.js"></script>
+  </body>
+</html>

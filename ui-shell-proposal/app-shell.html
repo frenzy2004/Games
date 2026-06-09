@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en" data-theme="arcade">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Tetris App Shell Proposal</title>
+    <link rel="stylesheet" href="app-shell.css">
+  </head>
+  <body>
+    <svg class="icon-sprite" aria-hidden="true" focusable="false">
+      <symbol id="icon-menu" viewBox="0 0 24 24">
+        <path d="M4 6h16M4 12h16M4 18h16"></path>
+      </symbol>
+      <symbol id="icon-settings" viewBox="0 0 24 24">
+        <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"></path>
+        <path d="M19.4 15a1.8 1.8 0 0 0 .36 1.98l.04.04a2.1 2.1 0 0 1-2.97 2.97l-.04-.04a1.8 1.8 0 0 0-1.98-.36 1.8 1.8 0 0 0-1.1 1.66V21a2.1 2.1 0 0 1-4.2 0v-.06A1.8 1.8 0 0 0 8.4 19.3a1.8 1.8 0 0 0-1.98.36l-.04.04a2.1 2.1 0 0 1-2.97-2.97l.04-.04A1.8 1.8 0 0 0 3.8 14.7 1.8 1.8 0 0 0 2.1 13H2a2.1 2.1 0 0 1 0-4.2h.06A1.8 1.8 0 0 0 3.7 7.6a1.8 1.8 0 0 0-.36-1.98l-.04-.04a2.1 2.1 0 0 1 2.97-2.97l.04.04a1.8 1.8 0 0 0 1.98.36A1.8 1.8 0 0 0 9.9 2.1V2a2.1 2.1 0 0 1 4.2 0v.06a1.8 1.8 0 0 0 1.1 1.66 1.8 1.8 0 0 0 1.98-.36l.04-.04a2.1 2.1 0 0 1 2.97 2.97l-.04.04a1.8 1.8 0 0 0-.36 1.98 1.8 1.8 0 0 0 1.66 1.1H22a2.1 2.1 0 0 1 0 4.2h-.06A1.8 1.8 0 0 0 19.4 15Z"></path>
+      </symbol>
+      <symbol id="icon-play" viewBox="0 0 24 24">
+        <path d="M8 5v14l11-7-11-7Z"></path>
+      </symbol>
+      <symbol id="icon-pause" viewBox="0 0 24 24">
+        <path d="M8 5v14M16 5v14"></path>
+      </symbol>
+      <symbol id="icon-restart" viewBox="0 0 24 24">
+        <path d="M4 12a8 8 0 1 0 2.35-5.65L4 8"></path>
+        <path d="M4 4v4h4"></path>
+      </symbol>
+      <symbol id="icon-sound" viewBox="0 0 24 24">
+        <path d="M4 9v6h4l5 4V5L8 9H4Z"></path>
+        <path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a9 9 0 0 1 0 13"></path>
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6 6 18"></path>
+      </symbol>
+      <symbol id="icon-left" viewBox="0 0 24 24">
+        <path d="M14 6 8 12l6 6"></path>
+      </symbol>
+      <symbol id="icon-right" viewBox="0 0 24 24">
+        <path d="m10 6 6 6-6 6"></path>
+      </symbol>
+      <symbol id="icon-down" viewBox="0 0 24 24">
+        <path d="m6 10 6 6 6-6"></path>
+      </symbol>
+      <symbol id="icon-drop" viewBox="0 0 24 24">
+        <path d="M12 3v12"></path>
+        <path d="m7 10 5 5 5-5"></path>
+        <path d="M5 21h14"></path>
+      </symbol>
+      <symbol id="icon-rotate" viewBox="0 0 24 24">
+        <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+        <path d="M21 4v8h-8"></path>
+      </symbol>
+      <symbol id="icon-hold" viewBox="0 0 24 24">
+        <path d="M6 7h12v10H6z"></path>
+        <path d="M9 7V4h6v3M9 17v3h6v-3"></path>
+      </symbol>
+    </svg>
+
+    <a class="skip-link" href="#board">Skip to board</a>
+
+    <main class="shell" aria-label="Tetris app shell">
+      <header class="topbar">
+        <div class="brand-strip">
+          <button class="icon-button" id="menu-open" type="button" aria-label="Open menu" aria-haspopup="dialog">
+            <svg aria-hidden="true"><use href="#icon-menu"></use></svg>
+          </button>
+          <div class="brand-lockup">
+            <h1>Tetris</h1>
+            <p id="status" class="status-pill" aria-live="polite">Ready</p>
+          </div>
+        </div>
+
+        <nav class="mode-tabs" aria-label="Game mode">
+          <button type="button" data-mode="marathon" aria-pressed="true">Marathon</button>
+          <button type="button" data-mode="sprint" aria-pressed="false">Sprint</button>
+          <button type="button" data-mode="ultra" aria-pressed="false">Ultra</button>
+          <button type="button" data-mode="zen" aria-pressed="false">Zen</button>
+        </nav>
+
+        <div class="top-actions" aria-label="Game actions">
+          <button class="command-button primary" id="start" type="button">
+            <svg aria-hidden="true"><use href="#icon-play"></use></svg>
+            <span>Start</span>
+          </button>
+          <button class="command-button" id="pause" type="button">
+            <svg aria-hidden="true"><use href="#icon-pause"></use></svg>
+            <span>Pause</span>
+          </button>
+          <button class="icon-button" id="restart" type="button" aria-label="Restart">
+            <svg aria-hidden="true"><use href="#icon-restart"></use></svg>
+          </button>
+          <button class="icon-button" id="sound" type="button" aria-label="Sound" aria-pressed="true">
+            <svg aria-hidden="true"><use href="#icon-sound"></use></svg>
+          </button>
+          <button class="icon-button" id="settings-open" type="button" aria-label="Open settings" aria-haspopup="dialog">
+            <svg aria-hidden="true"><use href="#icon-settings"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="mode-ribbon" aria-label="Mode summary">
+        <div>
+          <span>Mode</span>
+          <strong id="mode-readout">Marathon</strong>
+        </div>
+        <div>
+          <span>Clock</span>
+          <strong id="clock-readout">00:00</strong>
+        </div>
+        <div>
+          <span>Target</span>
+          <strong id="target-readout">Endless</strong>
+        </div>
+      </section>
+
+      <div class="layout-grid">
+        <aside class="panel stats-panel" aria-labelledby="stats-title">
+          <div class="panel-heading">
+            <h2 id="stats-title">Run Stats</h2>
+            <button class="text-button" type="button" id="stats-toggle">Compact</button>
+          </div>
+          <dl class="stat-grid">
+            <div>
+              <dt>Score</dt>
+              <dd id="score">0</dd>
+            </div>
+            <div>
+              <dt>Lines</dt>
+              <dd id="lines">0</dd>
+            </div>
+            <div>
+              <dt>Level</dt>
+              <dd id="level">1</dd>
+            </div>
+            <div>
+              <dt>Combo</dt>
+              <dd id="combo-readout">0</dd>
+            </div>
+            <div>
+              <dt>PPS</dt>
+              <dd id="pps-readout">0.00</dd>
+            </div>
+            <div>
+              <dt>Best</dt>
+              <dd id="best-readout">0</dd>
+            </div>
+          </dl>
+        </aside>
+
+        <section class="board-stage" aria-label="Play field">
+          <div class="board-frame">
+            <canvas id="board" width="320" height="640" tabindex="0" aria-label="Tetris board"></canvas>
+            <div class="board-overlay" id="board-overlay" hidden>
+              <div class="overlay-panel" role="status" aria-live="polite">
+                <p class="overlay-kicker" id="overlay-kicker">Tetris</p>
+                <h2 id="overlay-title">Ready</h2>
+                <div class="overlay-actions">
+                  <button class="command-button primary" type="button" data-overlay-action="resume">
+                    <svg aria-hidden="true"><use href="#icon-play"></use></svg>
+                    <span id="overlay-primary-label">Start</span>
+                  </button>
+                  <button class="command-button" type="button" data-overlay-action="restart">
+                    <svg aria-hidden="true"><use href="#icon-restart"></use></svg>
+                    <span>Restart</span>
+                  </button>
+                  <button class="icon-button" type="button" data-overlay-action="settings" aria-label="Open settings">
+                    <svg aria-hidden="true"><use href="#icon-settings"></use></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel queue-panel" aria-labelledby="queue-title">
+          <div class="panel-heading">
+            <h2 id="queue-title">Queue</h2>
+            <button class="text-button" id="controls-open" type="button" aria-haspopup="dialog">Controls</button>
+          </div>
+          <section class="preview-block" aria-labelledby="hold-title">
+            <div class="preview-heading">
+              <h3 id="hold-title">Hold</h3>
+              <span id="hold-state">Open</span>
+            </div>
+            <canvas id="hold" width="144" height="144" aria-label="Held piece"></canvas>
+          </section>
+          <section class="preview-block" aria-labelledby="next-title">
+            <div class="preview-heading">
+              <h3 id="next-title">Next</h3>
+              <span>Queue</span>
+            </div>
+            <canvas id="next" width="144" height="144" aria-label="Next piece"></canvas>
+            <div class="mini-queue" aria-label="Upcoming pieces">
+              <span class="tetromino-chip chip-i" aria-label="I piece"></span>
+              <span class="tetromino-chip chip-t" aria-label="T piece"></span>
+              <span class="tetromino-chip chip-l" aria-label="L piece"></span>
+              <span class="tetromino-chip chip-s" aria-label="S piece"></span>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <nav class="mobile-controls" aria-label="Touch game controls">
+        <div class="mobile-cluster movement">
+          <button class="control-key" type="button" data-action="left" aria-label="Move left">
+            <svg aria-hidden="true"><use href="#icon-left"></use></svg>
+          </button>
+          <button class="control-key" type="button" data-action="down" aria-label="Soft drop">
+            <svg aria-hidden="true"><use href="#icon-down"></use></svg>
+          </button>
+          <button class="control-key" type="button" data-action="right" aria-label="Move right">
+            <svg aria-hidden="true"><use href="#icon-right"></use></svg>
+          </button>
+        </div>
+        <div class="mobile-cluster actions">
+          <button class="control-key" type="button" data-action="rotate" aria-label="Rotate">
+            <svg aria-hidden="true"><use href="#icon-rotate"></use></svg>
+          </button>
+          <button class="control-key wide" type="button" data-action="drop" aria-label="Hard drop">
+            <svg aria-hidden="true"><use href="#icon-drop"></use></svg>
+          </button>
+          <button class="control-key" type="button" data-action="hold" aria-label="Hold">
+            <svg aria-hidden="true"><use href="#icon-hold"></use></svg>
+          </button>
+        </div>
+      </nav>
+    </main>
+
+    <dialog class="shell-dialog menu-dialog" id="menu-dialog" aria-labelledby="menu-title">
+      <form method="dialog">
+        <header class="dialog-header">
+          <h2 id="menu-title">Menu</h2>
+          <button class="icon-button" value="close" aria-label="Close menu">
+            <svg aria-hidden="true"><use href="#icon-close"></use></svg>
+          </button>
+        </header>
+        <div class="menu-grid">
+          <button type="button" data-mode="marathon">Marathon</button>
+          <button type="button" data-mode="sprint">Sprint</button>
+          <button type="button" data-mode="ultra">Ultra</button>
+          <button type="button" data-mode="zen">Zen</button>
+          <button type="button" data-mode="custom">Custom</button>
+          <button type="button" id="menu-controls-open">Controls</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="shell-dialog settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
+      <form method="dialog">
+        <header class="dialog-header">
+          <h2 id="settings-title">Settings</h2>
+          <button class="icon-button" value="close" aria-label="Close settings">
+            <svg aria-hidden="true"><use href="#icon-close"></use></svg>
+          </button>
+        </header>
+
+        <section class="setting-section" aria-labelledby="theme-title">
+          <h3 id="theme-title">Theme</h3>
+          <div class="theme-picker" role="radiogroup" aria-label="Theme">
+            <button class="theme-swatch" type="button" data-theme-option="arcade" aria-pressed="true">
+              <span class="swatch arcade"></span>
+              <span>Arcade</span>
+            </button>
+            <button class="theme-swatch" type="button" data-theme-option="daylight" aria-pressed="false">
+              <span class="swatch daylight"></span>
+              <span>Daylight</span>
+            </button>
+            <button class="theme-swatch" type="button" data-theme-option="matrix" aria-pressed="false">
+              <span class="swatch matrix"></span>
+              <span>Matrix</span>
+            </button>
+            <button class="theme-swatch" type="button" data-theme-option="contrast" aria-pressed="false">
+              <span class="swatch contrast"></span>
+              <span>Contrast</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="setting-section" aria-labelledby="play-title">
+          <h3 id="play-title">Play</h3>
+          <label class="setting-row">
+            <span>Ghost piece</span>
+            <input type="checkbox" data-pref="ghost" checked>
+          </label>
+          <label class="setting-row">
+            <span>Grid</span>
+            <input type="checkbox" data-pref="grid" checked>
+          </label>
+          <label class="setting-row">
+            <span>Sound</span>
+            <input type="checkbox" data-pref="sound" checked>
+          </label>
+          <label class="setting-row">
+            <span>Haptics</span>
+            <input type="checkbox" data-pref="haptics">
+          </label>
+          <label class="setting-row">
+            <span>Reduced motion</span>
+            <input type="checkbox" data-pref="reducedMotion">
+          </label>
+        </section>
+
+        <section class="setting-section" aria-labelledby="tuning-title">
+          <h3 id="tuning-title">Tuning</h3>
+          <label class="range-row">
+            <span>DAS</span>
+            <input type="range" data-pref="das" min="80" max="220" step="10" value="120">
+            <output data-output-for="das">120 ms</output>
+          </label>
+          <label class="range-row">
+            <span>ARR</span>
+            <input type="range" data-pref="arr" min="0" max="80" step="5" value="30">
+            <output data-output-for="arr">30 ms</output>
+          </label>
+          <label class="range-row">
+            <span>Soft drop</span>
+            <input type="range" data-pref="softDrop" min="1" max="20" step="1" value="1">
+            <output data-output-for="softDrop">1x</output>
+          </label>
+        </section>
+      </form>
+    </dialog>
+
+    <dialog class="shell-dialog controls-dialog" id="controls-dialog" aria-labelledby="controls-title">
+      <form method="dialog">
+        <header class="dialog-header">
+          <h2 id="controls-title">Controls</h2>
+          <button class="icon-button" value="close" aria-label="Close controls">
+            <svg aria-hidden="true"><use href="#icon-close"></use></svg>
+          </button>
+        </header>
+
+        <div class="control-map" aria-label="Control bindings">
+          <div class="control-row">
+            <span>Move left</span>
+            <button type="button" data-bind-action="left">Arrow Left</button>
+          </div>
+          <div class="control-row">
+            <span>Move right</span>
+            <button type="button" data-bind-action="right">Arrow Right</button>
+          </div>
+          <div class="control-row">
+            <span>Soft drop</span>
+            <button type="button" data-bind-action="softDrop">Arrow Down</button>
+          </div>
+          <div class="control-row">
+            <span>Rotate</span>
+            <button type="button" data-bind-action="rotateCw">Arrow Up</button>
+          </div>
+          <div class="control-row">
+            <span>Hard drop</span>
+            <button type="button" data-bind-action="hardDrop">Space</button>
+          </div>
+          <div class="control-row">
+            <span>Hold</span>
+            <button type="button" data-bind-action="hold">C</button>
+          </div>
+          <div class="control-row">
+            <span>Pause</span>
+            <button type="button" data-bind-action="pause">P</button>
+          </div>
+          <div class="control-row">
+            <span>Start</span>
+            <button type="button" data-bind-action="start">Enter</button>
+          </div>
+        </div>
+        <footer class="dialog-actions">
+          <button class="command-button" type="button" id="controls-reset">Reset</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <script src="../script.js"></script>
+    <script src="app-shell.js"></script>
+  </body>
+</html>

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tetris Replay Viewer</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="viewer-shell" aria-label="Tetris replay viewer">
+      <header class="top-bar">
+        <div>
+          <p class="eyebrow">Replay tools</p>
+          <h1>Tetris Replay Viewer</h1>
+        </div>
+        <nav class="top-links" aria-label="Related pages">
+          <a href="../index.html">Game</a>
+          <a href="../REPLAY_SYSTEM.md">Spec</a>
+        </nav>
+      </header>
+
+      <section class="import-panel" aria-labelledby="import-title">
+        <div>
+          <h2 id="import-title">Replay JSON</h2>
+          <p id="load-status" class="status-text">Waiting for replay JSON.</p>
+        </div>
+
+        <div id="drop-zone" class="drop-zone" tabindex="0">
+          <strong>Drop replay files here</strong>
+          <span>One file loads primary. Two files load primary and comparison.</span>
+        </div>
+
+        <div class="import-actions">
+          <button id="load-sample" type="button">Load sample</button>
+          <label class="file-button">
+            Import primary
+            <input id="primary-file" type="file" accept="application/json,.json">
+          </label>
+          <label class="file-button">
+            Import comparison
+            <input id="compare-file" type="file" accept="application/json,.json">
+          </label>
+        </div>
+      </section>
+
+      <section class="viewer-grid">
+        <section class="board-panel" aria-labelledby="board-title">
+          <div class="panel-heading">
+            <div>
+              <h2 id="board-title">Board</h2>
+              <p id="snapshot-label">No replay loaded</p>
+            </div>
+            <label class="toggle-row">
+              <input id="compare-toggle" type="checkbox" disabled>
+              Compare
+            </label>
+          </div>
+
+          <div class="canvas-grid">
+            <figure>
+              <canvas id="board-canvas" width="320" height="640" aria-label="Primary replay board"></canvas>
+              <figcaption id="primary-caption">Primary</figcaption>
+            </figure>
+            <figure id="compare-board-wrap" hidden>
+              <canvas id="compare-canvas" width="320" height="640" aria-label="Comparison replay board"></canvas>
+              <figcaption id="compare-caption">Comparison</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <aside class="summary-panel" aria-label="Replay summary">
+          <div class="metric-row">
+            <span>Frame</span>
+            <strong id="frame-value">0</strong>
+          </div>
+          <div class="metric-row">
+            <span>Time</span>
+            <strong id="time-value">0.00s</strong>
+          </div>
+          <div class="metric-row">
+            <span>Duration</span>
+            <strong id="duration-value">0</strong>
+          </div>
+          <div class="metric-row">
+            <span>Inputs</span>
+            <strong id="input-count-value">0</strong>
+          </div>
+          <div class="metric-row">
+            <span>Snapshots</span>
+            <strong id="snapshot-count-value">0</strong>
+          </div>
+          <div class="metric-row">
+            <span>Integrity</span>
+            <strong id="integrity-value">None</strong>
+          </div>
+        </aside>
+      </section>
+
+      <section class="timeline-panel" aria-labelledby="timeline-title">
+        <div class="panel-heading">
+          <div>
+            <h2 id="timeline-title">Timeline</h2>
+            <p id="timeline-note">Snapshot and input markers appear after import.</p>
+          </div>
+          <div class="speed-control">
+            <label for="speed-select">Speed</label>
+            <select id="speed-select">
+              <option value="0.25">0.25x</option>
+              <option value="0.5">0.5x</option>
+              <option value="1" selected>1x</option>
+              <option value="2">2x</option>
+              <option value="4">4x</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="playback-controls" aria-label="Playback controls">
+          <button id="first-frame" type="button" title="First frame">|&lt;</button>
+          <button id="step-back" type="button" title="Previous frame">&lt;</button>
+          <button id="play-toggle" type="button">Play</button>
+          <button id="step-forward" type="button" title="Next frame">&gt;</button>
+          <button id="last-frame" type="button" title="Last frame">&gt;|</button>
+        </div>
+
+        <input id="frame-range" type="range" min="0" max="0" value="0" step="1" aria-label="Replay frame">
+        <div id="timeline-track" class="timeline-track" aria-hidden="true"></div>
+      </section>
+
+      <section class="inspection-grid" aria-label="Replay inspection">
+        <section class="inspector-panel" aria-labelledby="inspector-title">
+          <h2 id="inspector-title">Frame Inspector</h2>
+          <dl class="detail-list">
+            <div>
+              <dt>Nearest snapshot</dt>
+              <dd id="nearest-snapshot">None</dd>
+            </div>
+            <div>
+              <dt>Snapshot hash</dt>
+              <dd id="snapshot-hash-status">None</dd>
+            </div>
+            <div>
+              <dt>Current piece</dt>
+              <dd id="current-piece">None</dd>
+            </div>
+            <div>
+              <dt>Queue</dt>
+              <dd id="queue-value">None</dd>
+            </div>
+            <div>
+              <dt>Result</dt>
+              <dd id="result-value">None</dd>
+            </div>
+          </dl>
+
+          <h3>Inputs at frame</h3>
+          <ul id="input-list" class="input-list"></ul>
+
+          <h3>Snapshot state</h3>
+          <pre id="state-json" class="state-json">No state loaded.</pre>
+        </section>
+
+        <section class="hash-panel" aria-labelledby="hash-title">
+          <h2 id="hash-title">Validation Hashes</h2>
+          <div id="hash-grid" class="hash-grid"></div>
+        </section>
+
+        <section class="comparison-panel" aria-labelledby="comparison-title">
+          <h2 id="comparison-title">Comparison</h2>
+          <div id="comparison-summary" class="comparison-summary">Load a comparison replay to compare timeline, hashes, inputs, and board state at the selected frame.</div>
+        </section>
+      </section>
+    </main>
+
+    <script src="../replay-system.js"></script>
+    <script src="replay-viewer.js"></script>
+  </body>
+</html>
