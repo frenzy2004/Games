@@ -1,12 +1,12 @@
-# tetris
+# blocks
 
-A growing browser-based Tetris platform.
+A growing browser-based Blocks platform.
 
 The deployed app includes the original playable canvas game plus expansion scaffolds for a typed engine, game modes, persistence, replays, AI, battle rules, a puzzle editor, UI shell prototype, and proposed tooling.
 
 Production URL:
 
-https://hey-make-a-tetris-game-bro.vercel.app/
+https://blocks-frenzy2004s-projects.vercel.app/
 
 ## Repo Shape
 

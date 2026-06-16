@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Tetris App Shell Proposal</title>
+    <title>Blocks App Shell Proposal</title>
     <link rel="stylesheet" href="app-shell.css">
   </head>
   <body>
@@ -58,14 +58,14 @@
 
     <a class="skip-link" href="#board">Skip to board</a>
 
-    <main class="shell" aria-label="Tetris app shell">
+    <main class="shell" aria-label="Blocks app shell">
       <header class="topbar">
         <div class="brand-strip">
           <button class="icon-button" id="menu-open" type="button" aria-label="Open menu" aria-haspopup="dialog">
             <svg aria-hidden="true"><use href="#icon-menu"></use></svg>
           </button>
           <div class="brand-lockup">
-            <h1>Tetris</h1>
+            <h1>Blocks</h1>
             <p id="status" class="status-pill" aria-live="polite">Ready</p>
           </div>
         </div>
@@ -149,10 +149,10 @@
 
         <section class="board-stage" aria-label="Play field">
           <div class="board-frame">
-            <canvas id="board" width="320" height="640" tabindex="0" aria-label="Tetris board"></canvas>
+            <canvas id="board" width="320" height="640" tabindex="0" aria-label="Blocks board"></canvas>
             <div class="board-overlay" id="board-overlay" hidden>
               <div class="overlay-panel" role="status" aria-live="polite">
-                <p class="overlay-kicker" id="overlay-kicker">Tetris</p>
+                <p class="overlay-kicker" id="overlay-kicker">Blocks</p>
                 <h2 id="overlay-title">Ready</h2>
                 <div class="overlay-actions">
                   <button class="command-button primary" type="button" data-overlay-action="resume">

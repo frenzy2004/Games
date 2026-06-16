@@ -571,7 +571,7 @@
         '<div class="counter-grid">',
         '<button type="button" data-drill-action="clean">Clean Lock</button>',
         '<button type="button" data-drill-action="mistake">Mistake</button>',
-        '<button type="button" data-drill-action="tetris">Tetris</button>',
+        '<button type="button" data-drill-action="tetris">Blocks</button>',
         '<button type="button" data-drill-action="burn">Useful Burn</button>',
         "</div>",
         '<ol class="event-log">' + recentRunEvents(run).map(eventLine).join("") + "</ol>",
@@ -1498,7 +1498,7 @@
   function copySummary() {
     var stats = aggregateAccuracy(progress.drillResults);
     var text = [
-      "Tetris Training Academy",
+      "Blocks Training Academy",
       "XP: " + progress.xp,
       "Lessons: " + Object.keys(progress.completedLessons).length + "/" + LESSONS.length,
       "Results: " + progress.drillResults.length,

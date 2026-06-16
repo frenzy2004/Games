@@ -1,6 +1,6 @@
 # UI Shell Proposal
 
-This folder is an isolated app-shell scaffold for the static Tetris project. It does not modify the current production files: `index.html`, `styles.css`, or `script.js`.
+This folder is an isolated app-shell scaffold for the static Blocks project. It does not modify the current production files: `index.html`, `styles.css`, or `script.js`.
 
 ## Files
 
