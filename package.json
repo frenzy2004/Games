@@ -1,8 +1,16 @@
 {
   "name": "blocks",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "A browser Blocks platform with engine, modes, replays, AI, editor, and expansion modules.",
+  "homepage": "https://blocks-frenzy2004s-projects.vercel.app/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/frenzy2004/Games.git"
+  },
+  "bugs": {
+    "url": "https://github.com/frenzy2004/Games/issues"
+  },
   "scripts": {
     "check:js": "node --check script.js && node --check replay-system.js && node --check persistence.js && node --check ai-bot.js && node --check battle/battle-rules.js && node --check editor/editor.js && node --check academy/academy.js && node --check analytics/analytics.js && node --check replay-viewer/replay-viewer.js && node --check tournament/tournament.js && node --check challenge-library/library.js && node --check theme-lab/app.js",
     "check:engine": "npx --yes -p typescript tsc -p ./engine/tsconfig.json --noEmit"

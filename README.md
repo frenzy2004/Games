@@ -18,6 +18,15 @@ https://blocks-frenzy2004s-projects.vercel.app/
 - `ui-shell-proposal/` - richer future app shell prototype.
 - `tests/`, `tools/` - proposed test and deployment tooling.
 
-## Current Target
+## Public Modules
 
-This repo has crossed a 20k+ line visible Git diff without padding filler. New modules should remain useful, static-hostable, and isolated unless they are deliberately integrated into the live app.
+- `/academy/` - tutorial and training content.
+- `/analytics/` - player performance dashboard.
+- `/replay-viewer/` - replay inspection surface.
+- `/challenge-library/` - challenge catalog.
+- `/tournament/` - bracket and event prototype.
+- `/theme-lab/` - visual theme controls.
+
+## Project Notes
+
+New modules should remain useful, static-hostable, and isolated unless they are deliberately integrated into the live app.
